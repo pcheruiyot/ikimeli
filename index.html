@@ -175,6 +175,17 @@
     .scroll-cue { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
     .scroll-cue::after { width: 42px; height: 1px; background: var(--gold); content: ""; }
 
+    @media (min-width: 851px) {
+      .hero-copy {
+        margin-inline-start: min(calc(50% - 214.5px), calc(100% - 722px));
+        padding-block: 10px 13.5px;
+      }
+      .hero-copy .eyebrow { margin: 0 11px 0 -11px; }
+      .hero-intro { margin-block: 26px 16.5px; }
+      .hero-copy .button { width: 150px; margin-inline-start: 118px; justify-content: space-between; }
+      .hero-copy .button-label { width: min-content; }
+    }
+
     .intro-strip {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -496,7 +507,7 @@
           <p class="eyebrow">The road is calling · From Rockhampton to the world</p>
           <h1 id="hero-title">Take the<br><em>long way.</em></h1>
           <p class="hero-intro">Big skies, back roads, and the good people you meet along the way. I'm iKimeli — come see the world from my passenger seat.</p>
-          <a class="button" href="#places">Come explore <span class="button-arrow" aria-hidden="true">↘</span></a>
+          <a class="button" href="#places"><span class="button-label">Come explore</span> <span class="button-arrow" aria-hidden="true">↘</span></a>
         </div>
         <div class="hero-bottom">
           <p class="hero-location"><span class="location-dot" aria-hidden="true"></span>Starting in Rockhampton, Australia</p>
