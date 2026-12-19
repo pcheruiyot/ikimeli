@@ -6,511 +6,36 @@
   <meta name="theme-color" content="#171815">
   <meta name="description" content="Come along with iKimeli: road trips, wild places, stories and the people met along the way.">
   <title>iKimeli — Take the long way</title>
-  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #171815;
-      --ink-soft: #252620;
-      --paper: #f5f3ed;
-      --white: #fffefa;
-      --gold: #d3a338;
-      --gold-light: #e9c66e;
-      --muted: #77776d;
-      --line: #dedbd1;
-      --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
-    body {
-      min-width: 320px;
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 16px/1.55 var(--sans);
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    img { display: block; max-width: 100%; }
-    button { font: inherit; }
-    .wrap { width: min(1190px, calc(100% - 64px)); margin-inline: auto; }
-    .eyebrow {
-      margin: 0 0 14px;
-      color: var(--gold);
-      font-size: .68rem;
-      font-weight: 700;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-
-    .site-header {
-      position: absolute;
-      z-index: 5;
-      top: 0;
-      right: 0;
-      left: 0;
-      color: white;
-    }
-    .nav {
-      display: flex;
-      min-height: 84px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      border-bottom: 1px solid rgba(255,255,255,.2);
-    }
-    .brand {
-      display: inline-flex;
-      flex: 0 0 auto;
-      align-items: center;
-      gap: 2px;
-      color: white;
-      font-size: 1.7rem;
-      font-weight: 700;
-      letter-spacing: -.075em;
-      line-height: 1;
-      text-decoration: none;
-    }
-    .brand-i { position: relative; display: inline-block; width: .32em; height: .88em; margin-right: .04em; }
-    .brand-i::before { position: absolute; top: .02em; left: .08em; width: .24em; height: .24em; border-radius: 50%; background: var(--gold); content: ""; }
-    .brand-i::after { position: absolute; right: 0; bottom: 0; left: 0; height: .55em; border-radius: 2px; background: currentColor; content: ""; }
-    .nav-links { display: flex; align-items: center; gap: clamp(13px, 2vw, 27px); }
-    .nav-links a {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: rgba(255,255,255,.86);
-      font-size: .75rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: color .18s ease;
-    }
-    .nav-links a svg { width: 15px; height: 15px; flex: 0 0 auto; opacity: .8; }
-    .nav-links a:hover { color: var(--gold-light); }
-    .nav-links .nav-support {
-      padding: 11px 16px;
-      border: 1px solid var(--gold);
-      border-radius: 2px;
-      background: var(--gold);
-      color: var(--ink);
-    }
-    .nav-links .nav-support:hover { background: var(--gold-light); color: var(--ink); }
-    .nav-links .nav-support svg { opacity: 1; }
-    .nav-toggle {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border: 1px solid rgba(255,255,255,.45);
-      border-radius: 50%;
-      background: transparent;
-      color: white;
-      cursor: pointer;
-    }
-
-    .hero {
-      position: relative;
-      display: flex;
-      min-height: min(780px, 100svh);
-      align-items: center;
-      overflow: hidden;
-      background: #30342a;
-      color: white;
-      isolation: isolate;
-    }
-    .hero::before, .hero::after { position: absolute; z-index: -1; inset: 0; content: ""; }
-    .hero::before {
-      background: url("./rockhampton-esplanade.jpg") center 48% / cover;
-      transform: scale(1.015);
-    }
-    .hero::after { background: linear-gradient(90deg, rgba(16,18,15,.8) 0%, rgba(16,18,15,.51) 43%, rgba(16,18,15,.08) 100%), linear-gradient(0deg, rgba(16,18,15,.56), transparent 40%); }
-    .hero-content { width: 100%; padding-top: 90px; }
-    .hero-copy { max-width: 690px; }
-    .hero-copy .eyebrow { color: var(--gold-light); }
-    h1 {
-      margin: 0;
-      font: 500 clamp(3.8rem, 8.5vw, 7.6rem)/.98 var(--serif);
-      letter-spacing: -.065em;
-    }
-    h1 em { color: var(--gold-light); font-weight: 500; }
-    .hero-intro { max-width: 440px; margin: 24px 0 28px; color: rgba(255,255,255,.83); font-size: .97rem; }
-    .button {
-      display: inline-flex;
-      min-height: 49px;
-      align-items: center;
-      justify-content: center;
-      gap: 11px;
-      padding: 0 19px;
-      border: 1px solid var(--gold);
-      background: var(--gold);
-      color: var(--ink);
-      font-size: .76rem;
-      font-weight: 700;
-      letter-spacing: .025em;
-      text-decoration: none;
-      transition: background .18s ease, color .18s ease, border-color .18s ease;
-    }
-    .button:hover { border-color: var(--gold-light); background: var(--gold-light); }
-    .button--outline { border-color: rgba(255,255,255,.55); background: transparent; color: white; }
-    .button--outline:hover { border-color: white; background: white; color: var(--ink); }
-    .button-arrow { font-size: 1rem; line-height: 1; }
-    .hero-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-      margin-top: clamp(64px, 12vh, 118px);
-      color: rgba(255,255,255,.8);
-      font-size: .7rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    .hero-bottom p { margin: 0; }
-    .hero-location { display: flex; align-items: center; gap: 9px; }
-    .location-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
-    .scroll-cue { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-    .scroll-cue::after { width: 42px; height: 1px; background: var(--gold); content: ""; }
-
-    @media (min-width: 851px) {
-      .hero-copy {
-        margin-inline-start: min(calc(50% - 214.5px), calc(100% - 722px));
-        padding-block: 10px 13.5px;
-      }
-      .hero-copy .eyebrow { margin: 0 11px 0 -11px; }
-      .hero-intro { margin-block: 26px 16.5px; }
-      .hero-copy .button { width: 150px; margin-inline-start: 118px; justify-content: space-between; }
-      .hero-copy .button-label { width: min-content; }
-    }
-
-    .intro-strip {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 28px;
-      padding-block: 27px;
-      border-bottom: 1px solid var(--line);
-    }
-    .intro-strip p { margin: 0; color: #54554e; font-size: .82rem; }
-    .intro-strip strong { color: var(--ink); font-size: .68rem; letter-spacing: .11em; text-transform: uppercase; }
-    .intro-strip .strip-note { color: var(--muted); font-size: .7rem; text-align: right; }
-
-    .section { padding-block: 100px; }
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 30px;
-      margin-bottom: 34px;
-    }
-    .section-heading h2 {
-      max-width: 610px;
-      margin: 0;
-      font: 500 clamp(2.5rem, 5vw, 4.15rem)/1.04 var(--serif);
-      letter-spacing: -.055em;
-    }
-    .section-heading h2 em { color: #92702d; font-weight: 500; }
-    .section-heading > p { max-width: 330px; margin: 0 0 5px; color: var(--muted); font-size: .82rem; }
-    .text-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--ink);
-      font-size: .75rem;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .text-link span { color: #9a762c; font-size: 1rem; transition: transform .18s ease; }
-    .text-link:hover span { transform: translateX(4px); }
-
-    .visited-grid { display: grid; grid-template-columns: 1.18fr .82fr 1fr; grid-template-rows: 245px 245px; gap: 14px; }
-    .place-card {
-      position: relative;
-      display: flex;
-      min-width: 0;
-      align-items: end;
-      overflow: hidden;
-      padding: 22px;
-      background: #42443b;
-      color: white;
-      isolation: isolate;
-    }
-    .place-card:first-child { grid-row: span 2; }
-    .place-card:nth-child(4) { grid-column: 2 / 4; }
-    .place-card::before, .place-card::after { position: absolute; z-index: -1; inset: 0; content: ""; }
-    .place-card::before { background: var(--place-image) center / cover; transition: transform .45s ease; }
-    .place-card:hover::before { transform: scale(1.045); }
-    .place-card::after { background: linear-gradient(0deg, rgba(12,14,12,.72), transparent 62%); }
-    .place-card-copy { display: flex; width: 100%; align-items: end; justify-content: space-between; gap: 12px; }
-    .place-card p { margin: 0 0 5px; color: var(--gold-light); font-size: .61rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-    .place-card h3 { margin: 0; font: 500 1.55rem/1.1 var(--serif); }
-    .place-arrow { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; font-size: 1rem; }
-    .destination-carousel { min-width: 0; }
-    .destination-track {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      padding: 2px 2px 12px;
-      overscroll-behavior-inline: contain;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-    .destination-track::-webkit-scrollbar { display: none; }
-    .destination-tile {
-      position: relative;
-      display: flex;
-      min-width: 0;
-      min-height: 205px;
-      flex: 0 0 clamp(265px, 30vw, 350px);
-      align-items: end;
-      overflow: hidden;
-      padding: 22px;
-      background: #42443b;
-      color: white;
-      isolation: isolate;
-      scroll-snap-align: start;
-      text-decoration: none;
-    }
-    .destination-tile::before, .destination-tile::after { position: absolute; z-index: -1; inset: 0; content: ""; }
-    .destination-tile::before { background: var(--tile-image) right bottom / cover; transition: transform .4s ease; }
-    .destination-tile::after { background: linear-gradient(0deg, rgba(12,14,12,.78), transparent 76%); }
-    .destination-tile:hover::before { transform: scale(1.045); }
-    .destination-tile:focus-visible, .destination-control:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-    .destination-tile-copy { display: flex; width: 100%; align-items: end; justify-content: space-between; gap: 12px; }
-    .destination-tile-copy p { margin: 0 0 5px; color: var(--gold-light); font-size: .61rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-    .destination-tile-copy h3 { margin: 0; font: 500 1.4rem/1.1 var(--serif); }
-    .destination-tile-arrow { position: absolute; top: 14px; right: 14px; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; }
-    .destination-controls { display: flex; justify-content: end; gap: 9px; margin-top: 8px; }
-    .destination-control { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #c9c5b9; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
-    .destination-control:hover:not(:disabled) { border-color: var(--ink); background: var(--ink); color: white; }
-    .destination-control:disabled { opacity: .35; cursor: default; }
-    .destination-control svg { width: 17px; height: 17px; }
-    .gold-coast-section { background: var(--ink); color: white; }
-    .gold-coast-section .section-heading h2 { color: white; }
-    .gold-coast-section .section-heading > p { color: #b7b7ad; }
-    .visit-stops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
-    .visit-stop { padding: 15px 17px; border: 1px solid #3c3d36; }
-    .visit-stop span { display: block; margin-bottom: 5px; color: var(--gold-light); font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-    .visit-stop strong { font-size: .82rem; }
-    .gold-coast-grid { grid-template-rows: 245px 245px 210px; }
-    .gold-coast-grid .place-card:nth-child(5) { min-height: 210px; grid-column: 1 / 4; }
-
-    .trip-section { background: var(--ink); color: white; }
-    .trip-section .section-heading h2 { color: white; }
-    .trip-section .section-heading > p { color: #b7b7ad; }
-    .trip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
-    .trip-card { min-width: 0; border: 1px solid #3c3d36; background: #1d1e1a; }
-    .trip-image { position: relative; height: 225px; overflow: hidden; background: #383a32; }
-    .trip-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-    .trip-card:hover .trip-image img { transform: scale(1.04); }
-    .trip-date { position: absolute; top: 14px; left: 14px; padding: 7px 10px; background: var(--gold); color: var(--ink); font-size: .62rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
-    .trip-body { padding: 20px 20px 21px; }
-    .trip-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #b7b7ad; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; }
-    .trip-body h3 { margin: 13px 0 8px; color: white; font: 500 1.55rem/1.15 var(--serif); }
-    .trip-body > p { min-height: 45px; margin: 0 0 18px; color: #b7b7ad; font-size: .76rem; }
-    .trip-body .text-link { color: white; }
-    .trip-body .text-link span { color: var(--gold-light); }
-
-    .merch-feature {
-      position: relative;
-      display: grid;
-      min-height: 405px;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      overflow: hidden;
-      background: #e7e4da;
-    }
-    .merch-copy { position: relative; z-index: 1; padding: 58px 8%; }
-    .merch-copy .eyebrow { color: #8e6d2c; }
-    .merch-copy h2 { max-width: 500px; margin: 0; font: 500 clamp(2.4rem, 4.5vw, 4rem)/1.03 var(--serif); letter-spacing: -.05em; }
-    .merch-copy > p:not(.eyebrow) { max-width: 390px; margin: 18px 0 24px; color: #626159; font-size: .84rem; }
-    .merch-visual { position: absolute; inset: 0 0 0 51%; display: grid; place-items: center; overflow: hidden; background: #e7dfd9; }
-    .merch-visual img { width: 100%; height: 100%; object-fit: contain; }
-
-    .support-section { padding-block: 94px; background: #e9e5d9; }
-    .support-top { display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; gap: 55px; }
-    .support-title .eyebrow { color: #8e6d2c; }
-    .support-title h2 { margin: 0; font: 500 clamp(2.5rem, 5vw, 4.1rem)/1.02 var(--serif); letter-spacing: -.055em; }
-    .support-title h2 em { color: #92702d; }
-    .support-copy { padding-top: 28px; }
-    .support-copy > p { max-width: 510px; margin: 0 0 22px; color: #626159; font-size: .87rem; }
-    .support-perks { display: flex; flex-wrap: wrap; gap: 9px 18px; margin: 0; padding: 0; list-style: none; }
-    .support-perks li { display: inline-flex; align-items: center; gap: 8px; color: #45463f; font-size: .72rem; }
-    .support-perks li::before { color: #9a762c; content: "✳"; font-size: .72rem; }
-    .support-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      margin-top: 38px;
-      padding: 24px 27px;
-      border: 1px solid #d5d0c3;
-      background: rgba(255,254,250,.7);
-    }
-    .support-card p { margin: 0; color: var(--muted); font-size: .69rem; }
-    .support-card h3 { margin: 3px 0 0; font: 500 1.35rem var(--serif); }
-    .support-card .button { flex: 0 0 auto; }
-
-    .journal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .journal-card { min-width: 0; }
-    .journal-image { height: 220px; overflow: hidden; background: #d6d2c6; }
-    .journal-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-    .journal-card:hover .journal-image img { transform: scale(1.035); }
-    .journal-meta { display: flex; gap: 11px; margin-top: 17px; color: #8e6d2c; font-size: .63rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-    .journal-meta span + span::before { padding-right: 11px; color: #aaa69b; content: "/"; }
-    .journal-card h3 { max-width: 340px; margin: 8px 0 9px; font: 500 1.55rem/1.16 var(--serif); }
-    .journal-card > p { margin: 0 0 13px; color: var(--muted); font-size: .76rem; }
-    .guide-facts { margin: 15px 0; border-top: 1px solid var(--line); }
-    .guide-fact { display: grid; grid-template-columns: 90px 1fr; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--line); }
-    .guide-fact strong { color: #8e6d2c; font-size: .61rem; letter-spacing: .07em; text-transform: uppercase; }
-    .guide-fact span { color: #56574f; font-size: .7rem; }
-    .guide-fact a { color: var(--ink); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 2px; }
-    .guide-verdict { margin: 0 0 15px; padding: 12px; background: #eeece4; color: #56574f; font-size: .7rem; }
-    .guide-verdict strong { display: block; margin-bottom: 3px; color: var(--ink); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; }
-    .journal-card .text-link { font-size: .69rem; }
-
-    .social-band { padding-block: 60px; background: var(--gold); }
-    .social-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
-    .social-inner p { margin: 0 0 4px; color: rgba(23,24,21,.67); font-size: .65rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-    .social-inner h2 { margin: 0; font: 500 clamp(1.8rem, 3.5vw, 2.8rem)/1.1 var(--serif); letter-spacing: -.03em; }
-    .social-links { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; }
-    .social-links a { padding: 11px 15px; border: 1px solid rgba(23,24,21,.38); font-size: .7rem; font-weight: 700; text-decoration: none; transition: background .18s ease; }
-    .social-links a:hover { background: rgba(255,255,255,.28); }
-
-    .footer { padding-block: 27px; background: var(--ink); color: white; }
-    .footer-main { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .footer .brand { font-size: 1.4rem; }
-    .footer p { margin: 0; color: #b7b7ad; font-size: .68rem; }
-    .footer-note { padding-top: 19px; margin-top: 22px !important; border-top: 1px solid #3c3d36; font-size: .62rem !important; }
-
-    @media (max-width: 850px) {
-      .wrap { width: min(1190px, calc(100% - 42px)); }
-      .nav { min-height: 74px; }
-      .nav-toggle { display: grid; place-items: center; }
-      .nav-links {
-        position: absolute;
-        top: 74px;
-        right: 21px;
-        left: 21px;
-        display: none;
-        align-items: stretch;
-        gap: 0;
-        padding: 8px 18px;
-        border: 1px solid rgba(255,255,255,.2);
-        background: rgba(23,24,21,.97);
-      }
-      .nav-links[data-open="true"] { display: flex; flex-direction: column; }
-      .nav-links a { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
-      .nav-links a:last-child { border-bottom: 0; }
-      .nav-links .nav-support { margin: 9px 0; padding: 11px 13px; border: 1px solid rgba(255,255,255,.4); text-align: center; }
-      .hero { min-height: 720px; }
-      .visited-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 260px 220px 220px; }
-      .gold-coast-grid { grid-template-rows: 260px 220px 220px 190px; }
-      .place-card:first-child { grid-row: auto; grid-column: 1 / 3; }
-      .place-card:nth-child(4) { min-height: 220px; grid-column: 1 / 3; }
-      .gold-coast-grid .place-card:nth-child(5) { min-height: 190px; grid-column: 1 / 3; }
-      .destination-tile { flex-basis: min(40vw, 330px); }
-      .visit-stops { grid-template-columns: 1fr 1fr; }
-      .trip-grid { grid-template-columns: 1fr 1fr; }
-      .trip-card:last-child { grid-column: 1 / 3; display: grid; grid-template-columns: 1fr 1fr; }
-      .trip-card:last-child .trip-image { height: 100%; min-height: 225px; }
-      .support-top { grid-template-columns: 1fr; gap: 4px; }
-      .support-copy { padding-top: 15px; }
-      .social-inner { align-items: start; flex-direction: column; }
-      .social-links { justify-content: start; }
-    }
-    @media (max-width: 600px) {
-      .wrap { width: min(1190px, calc(100% - 34px)); }
-      .hero { min-height: 690px; }
-      .hero::before { background-position: 58% center; }
-      .hero::after { background: linear-gradient(90deg, rgba(16,18,15,.7), rgba(16,18,15,.18)), linear-gradient(0deg, rgba(16,18,15,.58), transparent 48%); }
-      .hero-content { padding-top: 70px; }
-      h1 { font-size: clamp(3.5rem, 16vw, 5.7rem); }
-      .hero-intro { max-width: 350px; font-size: .88rem; }
-      .hero-bottom { align-items: start; flex-direction: column; gap: 14px; margin-top: 76px; }
-      .scroll-cue { display: none; }
-      .intro-strip { grid-template-columns: 1fr; gap: 7px; padding-block: 20px; }
-      .intro-strip .strip-note { text-align: left; }
-      .section { padding-block: 72px; }
-      .section-heading { align-items: start; flex-direction: column; gap: 14px; margin-bottom: 25px; }
-      .section-heading h2 { font-size: clamp(2.55rem, 11vw, 3.65rem); }
-      .section-heading > p { max-width: 390px; }
-      .visited-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 260px 190px 190px; gap: 9px; }
-      .gold-coast-grid { grid-template-rows: 260px 190px 190px 190px; }
-      .place-card { padding: 14px; }
-      .place-card:first-child { grid-column: 1 / 3; }
-      .place-card:nth-child(4) { min-height: 190px; }
-      .gold-coast-grid .place-card:nth-child(5) { min-height: 190px; grid-column: 1 / 3; }
-      .place-card h3 { font-size: 1.25rem; }
-      .place-card p { font-size: .54rem; }
-      .place-arrow { width: 30px; height: 30px; }
-      .destination-track { gap: 10px; }
-      .destination-tile { min-height: 185px; flex-basis: min(78vw, 330px); padding: 16px; }
-      .destination-tile-copy h3 { font-size: 1.25rem; }
-      .destination-controls { margin-top: 5px; }
-      .visit-stops { gap: 8px; margin-bottom: 18px; }
-      .visit-stop { padding: 13px 12px; }
-      .visit-stop strong { font-size: .73rem; }
-      .trip-grid { grid-template-columns: 1fr; gap: 13px; }
-      .trip-card:last-child { grid-column: auto; display: block; }
-      .trip-card:last-child .trip-image { height: 215px; min-height: 0; }
-      .trip-image { height: 215px; }
-      .trip-body > p { min-height: 0; }
-      .merch-feature { min-height: 750px; grid-template-columns: 1fr; align-items: start; }
-      .merch-copy { padding: 43px 24px; }
-      .merch-copy h2 { max-width: 380px; font-size: 3rem; }
-      .merch-visual { inset: 52% 0 0; }
-      .support-section { padding-block: 72px; }
-      .support-top { gap: 0; }
-      .support-title h2 { font-size: 3.1rem; }
-      .support-card { align-items: start; flex-direction: column; padding: 20px; }
-      .journal-grid { grid-template-columns: 1fr; gap: 30px; }
-      .journal-image { height: 230px; }
-      .social-band { padding-block: 43px; }
-      .social-inner h2 { font-size: 2.1rem; }
-      .social-links { gap: 7px; }
-      .social-links a { padding: 10px 12px; font-size: .64rem; }
-      .footer-main { align-items: start; flex-direction: column; gap: 12px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .destination-track { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./site.js" defer></script>
 </head>
-<body>
+<body data-home>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="iKimeli home"><span class="brand-i" aria-hidden="true"></span><span>Kimeli</span></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links" aria-label="Open navigation">
-        <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </button>
-      <div class="nav-links" id="primary-links" data-open="false">
-        <a href="#places"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Destinations</a>
-        <a href="#next-trips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8-8-2Z"/><path d="m11 13 5-5"/></svg>Plan a trip</a>
-        <a href="#journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M4 6v16m5-15h7m-7 4h7"/></svg>Travel guides</a>
-        <a href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Shop</a>
-        <a class="nav-support" href="#support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 5.4-8.8 11-8.8 11s-8.8-5.6-8.8-11A4.6 4.6 0 0 1 12 6.2a4.6 4.6 0 0 1 8.8 2.4Z"/></svg>Support iKimeli</a>
+      <a class="brand" href="./" aria-label="iKimeli home"><span class="brand-i" aria-hidden="true"></span><span>Kimeli</span></a>
+      <div class="nav-links">
+        <a href="./" aria-current="page">Home</a>
+        <a href="./pick-a-road/">Pick a Road</a>
+        <a href="./last-page/">Last Page</a>
       </div>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="wrap hero-content">
         <div class="hero-copy">
           <p class="eyebrow">The road is calling · From Rockhampton to the world</p>
           <h1 id="hero-title">Take the<br><em>long way.</em></h1>
           <p class="hero-intro">Big skies, back roads, and the good people you meet along the way. I'm iKimeli — come see the world from my passenger seat.</p>
-          <a class="button" href="#places"><span class="button-label">Come explore</span> <span class="button-arrow" aria-hidden="true">↘</span></a>
+          <a class="button" href="./pick-a-road/"><span class="button-label">Come explore</span> <span class="button-arrow" aria-hidden="true">→</span></a>
         </div>
         <div class="hero-bottom">
-          <p class="hero-location"><span class="location-dot" aria-hidden="true"></span>Starting in Rockhampton, Australia</p>
+          <a class="hero-location photo-link" href="./rockhampton-esplanade.jpg" target="_blank" rel="noopener"><span class="location-dot" aria-hidden="true"></span>Starting in Rockhampton, Australia <span class="button-arrow" aria-hidden="true">↗</span><span class="visually-hidden"> — open the hero photo full-size in a new tab</span></a>
           <a class="scroll-cue" href="#places">Scroll to explore</a>
         </div>
       </div>
@@ -527,22 +52,34 @@
           <p class="eyebrow">Pick a road</p>
           <h2 id="places-title">Postcards from<br><em>out there.</em></h2>
         </div>
-        <p>Swipe the photo stops or use the arrows to explore places, trips, and guides.</p>
+        <p>Swipe to browse places, trips, and guides. Use the ↗ icon to open a photo full-size in a new tab.</p>
       </div>
       <div class="destination-carousel" role="region" aria-label="Explore travel destinations and stories" aria-roledescription="carousel">
         <div class="destination-track" id="destination-track" tabindex="0">
-          <a class="destination-tile" href="#rockhampton-visit" style="--tile-image: url('./rockhampton-esplanade.jpg')">
-            <div class="destination-tile-copy"><div><p>Queensland · Home base</p><h3>Explore Rockhampton</h3></div><span class="destination-tile-arrow" aria-hidden="true">↘</span></div>
-          </a>
-          <a class="destination-tile" href="#gold-coast-visit" style="--tile-image: url('./gold-coast-marina.jpg')">
-            <div class="destination-tile-copy"><div><p>Queensland · The coast</p><h3>Explore my Gold Coast visit</h3></div><span class="destination-tile-arrow" aria-hidden="true">↘</span></div>
-          </a>
-          <a class="destination-tile" href="#next-trips" style="--tile-image: url('./rockhampton-tree-walk.jpg')">
-            <div class="destination-tile-copy"><div><p>Up ahead</p><h3>Upcoming visits &amp; road trips</h3></div><span class="destination-tile-arrow" aria-hidden="true">↘</span></div>
-          </a>
-          <a class="destination-tile" href="#journal" style="--tile-image: url('./rockhampton-sculpture.jpg')">
-            <div class="destination-tile-copy"><div><p>Field notes</p><h3>Practical travel guides</h3></div><span class="destination-tile-arrow" aria-hidden="true">↘</span></div>
-          </a>
+          <div class="destination-item">
+            <a class="destination-tile" href="./pick-a-road/#rockhampton-visit" style="--tile-image: url('./rockhampton-esplanade.jpg')">
+              <div class="destination-tile-copy"><div><p>Queensland · Home base</p><h3>Explore Rockhampton</h3></div><span class="destination-tile-arrow" aria-hidden="true">→</span></div>
+            </a>
+            <a class="photo-link photo-open" href="./rockhampton-esplanade.jpg" target="_blank" rel="noopener" aria-label="Open Rockhampton esplanade photo full-size in a new tab"><span class="photo-badge" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="destination-item">
+            <a class="destination-tile" href="./pick-a-road/#gold-coast-visit" style="--tile-image: url('./gold-coast-marina.jpg')">
+              <div class="destination-tile-copy"><div><p>Queensland · The coast</p><h3>Explore my Gold Coast visit</h3></div><span class="destination-tile-arrow" aria-hidden="true">→</span></div>
+            </a>
+            <a class="photo-link photo-open" href="./gold-coast-marina.jpg" target="_blank" rel="noopener" aria-label="Open Gold Coast marina photo full-size in a new tab"><span class="photo-badge" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="destination-item">
+            <a class="destination-tile" href="./pick-a-road/#next-trips" style="--tile-image: url('./rockhampton-tree-walk.jpg')">
+              <div class="destination-tile-copy"><div><p>Up ahead</p><h3>Upcoming visits &amp; road trips</h3></div><span class="destination-tile-arrow" aria-hidden="true">→</span></div>
+            </a>
+            <a class="photo-link photo-open" href="./rockhampton-tree-walk.jpg" target="_blank" rel="noopener" aria-label="Open Rockhampton tree-lined walk photo full-size in a new tab"><span class="photo-badge" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="destination-item">
+            <a class="destination-tile" href="./pick-a-road/#journal" style="--tile-image: url('./rockhampton-sculpture.jpg')">
+              <div class="destination-tile-copy"><div><p>Field notes</p><h3>Practical travel guides</h3></div><span class="destination-tile-arrow" aria-hidden="true">→</span></div>
+            </a>
+            <a class="photo-link photo-open" href="./rockhampton-sculpture.jpg" target="_blank" rel="noopener" aria-label="Open Rockhampton sculpture photo full-size in a new tab"><span class="photo-badge" aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div class="destination-controls" aria-label="Scroll destination thumbnails">
           <button class="destination-control" type="button" data-direction="-1" aria-label="Scroll thumbnails left">
@@ -554,274 +91,17 @@
         </div>
       </div>
     </section>
-
-    <section class="section wrap" id="rockhampton-visit" aria-labelledby="rockhampton-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Queensland · Home base</p>
-          <h2 id="rockhampton-title">Rockhampton,<br><em>close to home.</em></h2>
-        </div>
-        <p>Coast, green spaces, and local landmarks from the first stop on the road.</p>
-      </div>
-      <div class="visited-grid" aria-label="Photos from Rockhampton">
-        <article class="place-card" role="img" aria-label="Rockhampton coast, Queensland" style="--place-image: url('./rockhampton-coast.jpg')">
-          <div class="place-card-copy"><div><p>Queensland · The coast</p><h3>A quiet stretch of shore</h3></div></div>
-        </article>
-        <article class="place-card" role="img" aria-label="Shaded tree-lined walk in Rockhampton" style="--place-image: url('./rockhampton-tree-walk.jpg')">
-          <div class="place-card-copy"><div><p>Rockhampton · Green spaces</p><h3>Into the shade</h3></div></div>
-        </article>
-        <article class="place-card" role="img" aria-label="Sculpture among the trees in Rockhampton" style="--place-image: url('./rockhampton-sculpture.jpg')">
-          <div class="place-card-copy"><div><p>Rockhampton · Local landmarks</p><h3>A little colour in the green</h3></div></div>
-        </article>
-        <article class="place-card" role="img" aria-label="Rockhampton esplanade beside the beach" style="--place-image: url('./rockhampton-esplanade.jpg')">
-          <div class="place-card-copy"><div><p>Queensland · By the water</p><h3>Following the shoreline</h3></div></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section gold-coast-section" id="gold-coast-visit" aria-labelledby="gold-coast-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Queensland · Australia</p>
-            <h2 id="gold-coast-title">A Gold Coast<br><em>visit.</em></h2>
-          </div>
-          <p>City views, hinterland air, and days out at Sea World, Wet'n'Wild and Movie World, with a trip to Mt Tamborine.</p>
-        </div>
-        <div class="visit-stops" aria-label="Places visited on the Gold Coast trip">
-          <div class="visit-stop"><span>Hinterland</span><strong>Mt Tamborine</strong></div>
-          <div class="visit-stop"><span>Marine life</span><strong>Sea World</strong></div>
-          <div class="visit-stop"><span>Water park</span><strong>Wet'n'Wild</strong></div>
-          <div class="visit-stop"><span>Movie magic</span><strong>Movie World</strong></div>
-        </div>
-        <div class="visited-grid gold-coast-grid" aria-label="Photos from the Gold Coast visit">
-          <article class="place-card" style="--place-image: url('./gold-coast-marina.jpg')">
-            <div class="place-card-copy"><div><p>Gold Coast · Marina</p><h3>Where the city meets the water</h3></div></div>
-          </article>
-          <article class="place-card" style="--place-image: url('./gold-coast-night-skyline.jpg')">
-            <div class="place-card-copy"><div><p>Gold Coast · After dark</p><h3>City lights</h3></div></div>
-          </article>
-          <article class="place-card" style="--place-image: url('./gold-coast-penguins.jpg')">
-            <div class="place-card-copy"><div><p>Sea World · Penguins</p><h3>A chilly close-up</h3></div></div>
-          </article>
-          <article class="place-card" style="--place-image: url('./gold-coast-polar-bear.jpg')">
-            <div class="place-card-copy"><div><p>Sea World · Polar Bear Shores</p><h3>A cool moment</h3></div></div>
-          </article>
-          <article class="place-card" style="--place-image: url('./gold-coast-seaworld.jpg')">
-            <div class="place-card-copy"><div><p>Sea World · Leviathan</p><h3>Ready for the ride</h3></div></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section trip-section" id="next-trips" aria-labelledby="trips-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Up ahead</p>
-            <h2 id="trips-title">The next <em>adventure.</em></h2>
-          </div>
-          <p>Starting with Queensland, with plenty of room for the unexpected.</p>
-        </div>
-        <div class="trip-grid">
-          <article class="trip-card">
-            <div class="trip-image">
-              <img src="./rockhampton-coast.jpg" alt="Sandy Rockhampton coastline beneath a cloudy sky" loading="lazy">
-              <span class="trip-date">Coming up</span>
-            </div>
-            <div class="trip-body">
-              <div class="trip-meta"><span>Queensland · Australia</span><span>Road trip</span></div>
-              <h3>Rockhampton to the coast</h3>
-              <p>A first run from home toward the Capricorn Coast, with time for the scenic stops.</p>
-              <a class="text-link" href="#socials">Follow the route <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="trip-card">
-            <div class="trip-image">
-              <img src="./rockhampton-esplanade.jpg" alt="The Rockhampton seafront and esplanade" loading="lazy">
-              <span class="trip-date">On the list</span>
-            </div>
-            <div class="trip-body">
-              <div class="trip-meta"><span>Queensland · Coast</span><span>Weekend</span></div>
-              <h3>Around the Capricorn Coast</h3>
-              <p>Beach walks, ocean air, and a slow weekend following the coastline.</p>
-              <a class="text-link" href="#socials">Follow the route <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="trip-card">
-            <div class="trip-image">
-              <img src="./rockhampton-tree-walk.jpg" alt="A tree-lined path beneath deep green shade" loading="lazy">
-              <span class="trip-date">Dreaming up</span>
-            </div>
-            <div class="trip-body">
-              <div class="trip-meta"><span>Central Queensland</span><span>Coming soon</span></div>
-              <h3>The green way home</h3>
-              <p>Shaded streets, local landmarks, and a relaxed wander close to Rockhampton.</p>
-              <a class="text-link" href="#socials">Follow the route <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap" id="shop" aria-labelledby="shop-title">
-      <div class="merch-feature">
-        <div class="merch-copy">
-          <p class="eyebrow">iKimeli women's activewear</p>
-          <h2 id="shop-title">Made to move.<br>Ready for the road.</h2>
-          <p>Meet the plum-and-orange crop and longline sets — comfortable pieces for movement, miles, and wherever the day takes you.</p>
-          <a class="button" href="#socials">Get collection updates <span class="button-arrow" aria-hidden="true">↗</span></a>
-        </div>
-        <div class="merch-visual">
-          <img src="./ikimeli-womens-activewear.png" alt="iKimeli women's plum activewear: crop top, leggings, and longline set shown from front and back" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <section class="support-section" id="support" aria-labelledby="support-title">
-      <div class="wrap">
-        <div class="support-top">
-          <div class="support-title">
-            <p class="eyebrow">Keep the wheels turning</p>
-            <h2 id="support-title">Come along<br>for <em>the ride.</em></h2>
-          </div>
-          <div class="support-copy">
-            <p>Your monthly support helps cover fuel, a place to lay my head, and the hours it takes to bring each story to life. Join the crew and help send this little adventure a bit further down the road.</p>
-            <ul class="support-perks">
-              <li>Behind-the-scenes road notes</li>
-              <li>First look at new videos</li>
-              <li>A say in where we head next</li>
-            </ul>
-          </div>
-        </div>
-        <div class="support-card">
-          <div><p>Monthly membership · For the ones riding shotgun</p><h3>Become a road-trip regular</h3></div>
-          <a class="button" href="https://www.patreon.com/" target="_blank" rel="noreferrer">Join the monthly crew <span class="button-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section wrap" id="journal" aria-labelledby="journal-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Plan better, travel easier</p>
-          <h2 id="journal-title">Rockhampton<br><em>travel guides.</em></h2>
-        </div>
-        <p>Practical costs, what to see, and straight-up field notes. Prices can change, so we link to official details for your dates.</p>
-      </div>
-      <div class="journal-grid">
-        <article class="journal-card">
-          <div class="journal-image"><img src="./rockhampton-coast.jpg" alt="Rockhampton-region shoreline from the supplied travel photos" loading="lazy"></div>
-          <div class="journal-meta"><span>Stay &amp; budget</span><span>Rockhampton</span></div>
-          <h3>What does a Rockhampton stay cost?</h3>
-          <p>Compare hotels, motels, apartments, and caravan parks. Nightly rates depend on your dates, room type, and availability.</p>
-          <div class="guide-facts">
-            <div class="guide-fact"><strong>Hotel costs</strong><span>Check live rates for your travel dates; prices vary by property and season.</span></div>
-            <div class="guide-fact"><strong>Best tip</strong><span>Compare location, parking, cancellation terms, and total fees before booking.</span></div>
-          </div>
-          <p class="guide-verdict"><strong>iKimeli planning note</strong>Use the regional accommodation directory to compare stay styles and check the final price directly with each property.</p>
-          <a class="text-link" href="https://www.explorerockhampton.com.au/Plan-Your-Visit/Accommodation" target="_blank" rel="noreferrer">Check local accommodation <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="journal-card">
-          <div class="journal-image"><img src="./rockhampton-tree-walk.jpg" alt="Shady tree-lined walk in the Rockhampton region" loading="lazy"></div>
-          <div class="journal-meta"><span>Park guide</span><span>Mount Archer · Nurim</span></div>
-          <h3>Mount Archer: a local view from above</h3>
-          <p>Plan a visit to Nurim Circuit, the treetop boardwalk with broad views over Rockhampton and the Fitzroy River.</p>
-          <div class="guide-facts">
-            <div class="guide-fact"><strong>Park entry</strong><span>No admission price shown in the visitor guide. Check current park notices before setting out.</span></div>
-            <div class="guide-fact"><strong>Best experience</strong><span>Sunrise or sunset on the 500 m easy boardwalk; allow about 20 minutes.</span></div>
-          </div>
-          <p class="guide-verdict"><strong>Guide verdict</strong>A strong pick for an easy scenic walk. Longer tracks are available; check conditions and choose one that suits your day.</p>
-          <a class="text-link" href="https://www.explorerockhampton.com.au/Explore/National-Parks/Mount-Archer-National-Park" target="_blank" rel="noreferrer">Read the local park guide <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="https://parks.qld.gov.au/parks/mount-archer/about" target="_blank" rel="noreferrer">Check official park alerts <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="journal-card">
-          <div class="journal-image"><img src="./rockhampton-sculpture.jpg" alt="Sculpture among greenery in the Rockhampton region" loading="lazy"></div>
-          <div class="journal-meta"><span>Walk &amp; explore</span><span>Quay Street</span></div>
-          <h3>Rockhampton’s heritage walk on foot</h3>
-          <p>See the historic buildings along Quay Street on a self-guided route through one of Queensland’s heritage-listed streets.</p>
-          <div class="guide-facts">
-            <div class="guide-fact"><strong>Walk length</strong><span>About 2 km one way; add the river walk for a return loop.</span></div>
-            <div class="guide-fact"><strong>Entry fees</strong><span>The local guide lists a self-guided street walk; check separately for any optional tours.</span></div>
-          </div>
-          <p class="guide-verdict"><strong>Guide verdict</strong>Best for architecture, local history, and an easy-paced stroll. Start around Quay Street and leave time to look up.</p>
-          <a class="text-link" href="https://www.explorerockhampton.com.au/Explore/Heritage-and-History" target="_blank" rel="noreferrer">Read the heritage walk guide <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
-    </section>
-
-    <section class="social-band" id="socials" aria-labelledby="social-title">
-      <div class="wrap social-inner">
-        <div>
-          <p>Subscribe &amp; follow</p>
-          <h2 id="social-title">The road doesn't end here.</h2>
-        </div>
-        <div class="social-links" aria-label="Social media platforms">
-          <a href="https://www.youtube.com/@iKimeli" target="_blank" rel="noreferrer">Subscribe on YouTube <span aria-hidden="true">↗</span></a>
-          <a href="https://www.instagram.com/ikim3li/" target="_blank" rel="noreferrer">Follow on Instagram <span aria-hidden="true">↗</span></a>
-          <a href="https://www.tiktok.com/@drkimeli" target="_blank" rel="noreferrer">Follow on TikTok <span aria-hidden="true">↗</span></a>
-          <a href="https://www.facebook.com/iKim3li" target="_blank" rel="noreferrer">Follow on Facebook <span aria-hidden="true">↗</span></a>
-          <a href="https://www.pinterest.com/cheruiyotkimp" target="_blank" rel="noreferrer">Follow on Pinterest <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
     <div class="wrap">
       <div class="footer-main">
-        <a class="brand" href="#home" aria-label="iKimeli home"><span class="brand-i" aria-hidden="true"></span><span>Kimeli</span></a>
+        <a class="brand" href="./" aria-label="iKimeli home"><span class="brand-i" aria-hidden="true"></span><span>Kimeli</span></a>
         <p>Made for the miles, the moments, and the people in between.</p>
         <p>© <span id="year">2026</span> iKimeli</p>
       </div>
       <p class="footer-note">Independent travel stories from Queensland and wherever the road leads next.</p>
     </div>
   </footer>
-
-  <script>
-    const navToggle = document.querySelector(".nav-toggle");
-    const navLinks = document.querySelector(".nav-links");
-    const destinationTrack = document.querySelector("#destination-track");
-    const destinationControls = document.querySelectorAll(".destination-control");
-
-    navToggle.addEventListener("click", () => {
-      const isOpen = navToggle.getAttribute("aria-expanded") === "true";
-      navToggle.setAttribute("aria-expanded", String(!isOpen));
-      navToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-      navLinks.dataset.open = String(!isOpen);
-    });
-
-    navLinks.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        navToggle.setAttribute("aria-expanded", "false");
-        navToggle.setAttribute("aria-label", "Open navigation");
-        navLinks.dataset.open = "false";
-      }
-    });
-
-    destinationControls.forEach((control) => {
-      control.addEventListener("click", () => {
-        const firstTile = destinationTrack.querySelector(".destination-tile");
-        const gap = Number.parseFloat(getComputedStyle(destinationTrack).columnGap) || 0;
-        const distance = firstTile.getBoundingClientRect().width + gap;
-        destinationTrack.scrollBy({ left: Number(control.dataset.direction) * distance });
-      });
-    });
-
-    const updateDestinationControls = () => {
-      const maxScroll = destinationTrack.scrollWidth - destinationTrack.clientWidth;
-      destinationControls.forEach((control) => {
-        control.disabled = Number(control.dataset.direction) < 0
-          ? destinationTrack.scrollLeft <= 1
-          : destinationTrack.scrollLeft >= maxScroll - 1;
-      });
-    };
-
-    destinationTrack.addEventListener("scroll", updateDestinationControls, { passive: true });
-    window.addEventListener("resize", updateDestinationControls);
-    updateDestinationControls();
-
-    document.querySelector("#year").textContent = String(new Date().getFullYear());
-  </script>
 </body>
 </html>
